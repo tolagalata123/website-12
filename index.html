@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Website with Time-Based Features</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background-color: #f4f4f9;
+}
+
+/* HEADER */
+header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #4CAF50;
+  color: white;
+  padding: 10px;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.left-text, .right-text {
+  font-size: 18px;
+  text-align: center;
+}
+
+.logo {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+}
+
+/* NAVIGATION */
+nav {
+  display: flex;
+  justify-content: center;
+  background-color: #333;
+  flex-wrap: wrap;
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropdown-toggle {
+  color: white;
+  padding: 14px 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.dropdown-toggle:hover {
+  background-color: cyan;
+  color: black;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #333;
+  min-width: 180px;
+}
+
+.dropdown-content a {
+  display: block;
+  color: white;
+  padding: 10px;
+  text-decoration: none;
+}
+
+.dropdown-content a:hover {
+  background-color: cyan;
+  color: black;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* SLIDESHOW */
+.slideshow {
+  width: 100%;
+  height: 70vh;
+  overflow: hidden;
+}
+
+.slideshow img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+
+.slideshow img.active {
+  display: block;
+}
+
+/* FOOTER */
+footer {
+  background-color: #333;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+.social-icons a {
+  color: white;
+  margin: 10px;
+  font-size: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-content">
+    <h2 class="left-text">Document Authorization and Verification System</h2>
+
+    <!-- FIXED LOGO PATH -->
+    <img src="logo.jpg" alt="Logo" class="logo">
+
+    <h2 class="right-text">ODA BULTUM UNIVERSITY</h2>
+  </div>
+</header>
+
+<nav>
+
+<div class="dropdown">
+  <button class="dropdown-toggle">Home</button>
+  <div class="dropdown-content">
+    <a href="description2.html">Official</a>
+    <a href="description.html">About</a>
+    <a href="About obu.html">About Us</a>
+  </div>
+</div>
+
+<div class="dropdown">
+  <button class="dropdown-toggle">Verification</button>
+  <div class="dropdown-content">
+    <a href="verifier.html">User</a>
+    <a href="employL.html">Student</a>
+  </div>
+</div>
+
+<div class="dropdown">
+  <button class="dropdown-toggle">Help</button>
+  <div class="dropdown-content">
+    <a href="help.html">Help</a>
+    <a href="faq.html">FAQ</a>
+  </div>
+</div>
+
+<div class="dropdown">
+  <button class="dropdown-toggle" onclick="toggleLogin()">Login</button>
+  <div class="dropdown-content" id="loginDropdown">
+    <a onclick="goPage('Slogin.html')">Student</a>
+    <a onclick="goPage('loginn.html')">Admin</a>
+    <a onclick="goPage('employL.html')">Employer</a>
+    <a onclick="goPage('Rlogin.html')">Registrar</a>
+  </div>
+</div>
+
+</nav>
+
+<!-- SLIDESHOW -->
+<div class="slideshow">
+  <img src="img1.jpg" class="active">
+  <img src="img2.jpg">
+  <img src="img5.jpg">
+  <img src="img6.jpg">
+  <img src="img7.jpg">
+</div>
+
+<footer>
+  <p>Time: <span id="current-time"></span></p>
+  <p>&copy; 2025 DAVS OBU</p>
+
+  <div class="social-icons">
+    <a href="#"><i class="fab fa-facebook"></i></a>
+    <a href="#"><i class="fab fa-twitter"></i></a>
+  </div>
+</footer>
+
+<script>
+
+/* SLIDESHOW */
+let slideIndex = 0;
+const slides = document.querySelectorAll('.slideshow img');
+
+setInterval(() => {
+  slides.forEach(s => s.classList.remove('active'));
+  slides[slideIndex].classList.add('active');
+  slideIndex = (slideIndex + 1) % slides.length;
+}, 3000);
+
+/* TIME */
+setInterval(() => {
+  document.getElementById("current-time").innerText =
+    new Date().toLocaleTimeString();
+}, 1000);
+
+/* LOGIN */
+function toggleLogin() {
+  const d = document.getElementById("loginDropdown");
+  d.style.display = d.style.display === "block" ? "none" : "block";
+}
+
+/* FIXED PATH */
+function goPage(page) {
+  window.location.href = page;
+}
+
+</script>
+
+</body>
+</html>

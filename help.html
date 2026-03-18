@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Help Center - OBU Document Verification</title>
+  
+  <!-- Font Awesome & Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary-green: #1b5e20;
+      --secondary-green: #2e7d32;
+      --accent-gold: #FFD700;
+      --dark-bg: #222;
+      --light-bg: #f8f8f6;
+      --text-dark: #333;
+      --text-light: #fff;
+    }
+    
+    /* BASE STYLES */
+    body {
+      margin: 0;
+      font-family: 'Noto Serif', serif;
+      background-color: var(--light-bg);
+      color: var(--text-dark);
+      line-height: 1.8;
+      font-size: 18px;
+    }
+    
+    h1, h2, h3, h4 {
+      font-weight: 700;
+      margin-top: 0;
+    }
+    
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    
+    ul {
+      padding-left: 20px;
+    }
+    
+    /* HEADER STYLES */
+    header {
+      background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+      color: var(--text-light);
+      padding: 30px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .logo {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      border: 3px solid var(--text-light);
+      box-shadow: 0 0 0 4px var(--accent-gold);
+      transition: transform 0.4s ease;
+      z-index: 1;
+    }
+    
+    .header-texts {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 50px;
+      flex-wrap: wrap;
+      justify-content: center;
+      z-index: 1;
+    }
+    
+    .header-texts h1 {
+      font-size: 26px;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+      position: relative;
+    }
+    
+    /* NAVIGATION STYLES */
+    .navbar {
+      background-color: var(--dark-bg);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    
+    .nav-item {
+      position: relative;
+      flex: 1;
+      text-align: center;
+    }
+    
+    .nav-link {
+      color: var(--text-light);
+      padding: 16px 20px;
+      display: block;
+      font-size: 18px;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    
+    .nav-link:hover {
+      background-color: var(--primary-green);
+    }
+    
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 3px;
+      background: var(--accent-gold);
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after {
+      width: 80%;
+    }
+    
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: #333;
+      width: 100%;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 1000;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    
+    .nav-item:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    .dropdown-item {
+      display: block;
+      padding: 12px 20px;
+      color: var(--text-light);
+      transition: all 0.2s ease;
+      border-bottom: 1px solid #444;
+    }
+    
+    .dropdown-item:hover {
+      background-color: var(--primary-green);
+      padding-left: 25px;
+    }
+    
+    /* MAIN CONTENT STYLES */
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+      padding: 0 20px;
+    }
+    
+    .section-header h2 {
+      font-size: 36px;
+      color: var(--primary-green);
+      margin-bottom: 15px;
+      position: relative;
+      display: inline-block;
+    }
+    
+    .section-header h2::after {
+      content: "";
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(to right, var(--primary-green), var(--accent-gold), var(--primary-green));
+      border-radius: 3px;
+    }
+    
+    .section-header p {
+      color: #555;
+      font-size: 20px;
+      max-width: 800px;
+      margin: 20px auto 0;
+      line-height: 1.7;
+    }
+    
+    /* HELP SECTION STYLES */
+    .help-section {
+      max-width: 1300px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+    
+    .help-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 40px;
+      margin-top: 50px;
+    }
+    
+    .help-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      transition: all 0.4s ease;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .help-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(27,94,32,0.9) 0%, rgba(46,125,50,0.9) 100%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: -1;
+    }
+    
+    .help-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    }
+    
+    .help-card:hover::before {
+      opacity: 1;
+    }
+    
+    .help-card:hover .card-content {
+      color: var(--text-light);
+    }
+    
+    .help-card:hover .card-content h3 {
+      color: var(--accent-gold);
+    }
+    
+    .card-header {
+      padding: 25px 30px;
+      background: var(--primary-green);
+      color: var(--text-light);
+      position: relative;
+    }
+    
+    .card-icon {
+      position: absolute;
+      top: -30px;
+      right: 30px;
+      width: 60px;
+      height: 60px;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: var(--primary-green);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: all 0.4s ease;
+    }
+    
+    .help-card:hover .card-icon {
+      background: var(--accent-gold);
+      color: var(--primary-green);
+      transform: rotate(10deg) scale(1.1);
+    }
+    
+    .card-content {
+      padding: 30px;
+      transition: color 0.4s ease;
+    }
+    
+    .card-content h3 {
+      color: var(--primary-green);
+      margin-bottom: 15px;
+    }
+    
+    .card-content p {
+      margin: 0 0 20px;
+      font-size: 17px;
+      line-height: 1.9;
+    }
+    
+    .card-content ul {
+      margin: 0 0 20px;
+    }
+    
+    .card-content li {
+      margin-bottom: 10px;
+      position: relative;
+    }
+    
+    .card-content li::before {
+      content: "•";
+      color: var(--primary-green);
+      font-weight: bold;
+      display: inline-block;
+      width: 1em;
+      margin-left: -1em;
+      position: absolute;
+      left: 0;
+    }
+    
+    .help-card:hover .card-content li::before {
+      color: var(--accent-gold);
+    }
+    
+    /* DIRECTION FRAME STYLES */
+    .direction-frame {
+      position: relative;
+      margin: 40px auto;
+      max-width: 800px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    
+    .direction-image {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    
+    .direction-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(0,0,0,0.7);
+      color: var(--text-light);
+      padding: 20px;
+      text-align: center;
+    }
+    
+    .direction-caption h3 {
+      margin: 0 0 10px;
+      color: var(--accent-gold);
+    }
+    
+    .step-indicator {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: var(--primary-green);
+      color: var(--text-light);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      box-shadow: 0 0 0 3px var(--accent-gold);
+    }
+    
+    /* FOOTER STYLES */
+    .footer {
+      background: linear-gradient(135deg, #1a1a1a 0%, #111 100%);
+      color: var(--text-light);
+      padding: 60px 0 30px;
+      margin-top: 80px;
+    }
+    
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+    }
+    
+    .footer-col {
+      margin-bottom: 30px;
+    }
+    
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+    
+    .footer-logo img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 2px solid var(--accent-gold);
+    }
+    
+    .footer-logo-text h3 {
+      color: var(--accent-gold);
+      font-size: 20px;
+    }
+    
+    .footer-logo-text p {
+      margin: 5px 0 0;
+      font-size: 14px;
+      opacity: 0.8;
+    }
+    
+    .footer-col h4 {
+      color: var(--accent-gold);
+      margin-bottom: 20px;
+      font-size: 18px;
+      position: relative;
+      padding-bottom: 10px;
+    }
+    
+    .footer-col h4::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 40px;
+      height: 2px;
+      background: var(--primary-green);
+    }
+    
+    .footer-links {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+    
+    .footer-links a {
+      color: #ddd;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+    
+    .footer-links a:hover {
+      color: var(--primary-green);
+      transform: translateX(5px);
+    }
+    
+    .footer-contact li {
+      margin-bottom: 15px;
+      display: flex;
+      align-items: flex-start;
+    }
+    
+    .footer-contact i {
+      margin-right: 10px;
+      color: var(--accent-gold);
+      margin-top: 3px;
+    }
+    
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      color: var(--text-light);
+      transition: all 0.3s ease;
+    }
+    
+    .social-links a:hover {
+      background: var(--primary-green);
+      transform: translateY(-3px);
+    }
+    
+    .footer-bottom {
+      text-align: center;
+      padding-top: 30px;
+      margin-top: 40px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .copyright {
+      font-size: 14px;
+      opacity: 0.8;
+    }
+    
+    /* RESPONSIVE STYLES */
+    @media (max-width: 992px) {
+      .nav-menu {
+        flex-direction: column;
+      }
+      
+      .nav-item {
+        text-align: left;
+      }
+      
+      .dropdown-menu {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        display: none;
+        box-shadow: none;
+      }
+      
+      .nav-item:hover .dropdown-menu {
+        display: block;
+      }
+      
+      .department-list {
+        columns: 1;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .header-texts {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+      }
+      
+      .section-header h2 {
+        font-size: 30px;
+      }
+      
+      .section-header p {
+        font-size: 18px;
+      }
+      
+      .help-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .footer-container {
+        grid-template-columns: 1fr;
+      }
+    }
+ 
+    /* (Rest of your existing CSS remains the same) */
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-texts">
+      <h1>Document Verification</h1>
+      <img src="logo.jpg" alt="Oda Bultum University Logo" class="logo">
+      <h1>Help Center</h1>
+    </div>
+  </header>
+
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <ul class="nav-menu">
+        <li class="nav-item">
+          <a href="main5.html" class="nav-link">Home</a>
+        </li>
+        <li class="nav-item">
+          <a href="employL.html" class="nav-link">Verification</a>
+          <ul class="dropdown-menu">
+            <li><a href="employL.html" class="dropdown-item">Verify Documents</a></li>
+            <li><a href="#" class="dropdown-item">Check Status</a></li>
+            <li><a href="#" class="dropdown-item">Request Verification</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a href="#" class="nav-link active">Help</a>
+          <ul class="dropdown-menu">
+            <li><a href="#" class="dropdown-item">User Guide</a></li>
+            <li><a href="faq.html" class="dropdown-item">FAQs</a></li>
+            <li><a href="#" class="dropdown-item">Contact Support</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a href="#" class="nav-link">Login</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HELP SECTION -->
+  <section class="help-section">
+    <div class="section-header">
+      <h2>Document Verification Help Center</h2>
+      <p>Find answers and guidance for using Oda Bultum University's Document Authorization and Verification System</p>
+    </div>
+    
+    <!-- Direction Frame with Image -->
+    <div class="direction-frame">
+      <div class="step-indicator">1</div>
+      <img src="img/verification.jfif" alt="Document Verification Process Steps" class="direction-image">
+      <div class="direction-caption">
+        <h3>Step-by-Step Verification Process</h3>
+        <p>Follow these visual instructions to complete your document verification</p>
+      </div>
+    </div>
+    
+    <div class="help-container">
+      <!-- Getting Started Card -->
+      <div class="help-card">
+        <div class="card-header">
+          <h3>Getting Started</h3>
+          <div class="card-icon">
+            <i class="fas fa-play-circle"></i>
+          </div>
+        </div>
+        <div class="card-content">
+          <p>Welcome to Oda Bultum University's Document Verification System. This web-based platform allows students, alumni, and authorized parties to verify academic credentials electronically.</p>
+          <p><strong>First-time users:</strong></p>
+          <ul>
+            <li>Create an account using your OBU student/alumni email</li>
+            <li>Have your student ID number ready</li>
+            <li>Prepare digital copies of documents for upload</li>
+            <li>Ensure you have stable internet connection</li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- Verification Process Card -->
+      <div class="help-card">
+        <div class="card-header">
+          <h3>Verification Process</h3>
+          <div class="card-icon">
+            <i class="fas fa-check-circle"></i>
+          </div>
+        </div>
+        <div class="card-content">
+          <p>Our document verification follows a secure 3-step process:</p>
+          <ol>
+            <li><strong>Document Submission:</strong> Upload scanned copies of your credentials</li>
+            <li><strong>System Validation:</strong> Automatic checks against university records</li>
+            <li><strong>Manual Review:</strong> Registrar's office final approval</li>
+          </ol>
+          <p>Typical processing time: 3-5 working days</p>
+          <p>You'll receive email notifications at each stage</p>
+        </div>
+      </div>
+      
+      <!-- Troubleshooting Card -->
+      <div class="help-card">
+        <div class="card-header">
+          <h3>Troubleshooting</h3>
+          <div class="card-icon">
+            <i class="fas fa-question-circle"></i>
+          </div>
+        </div>
+        <div class="card-content">
+          <p><strong>Common issues and solutions:</strong></p>
+          <ul>
+            <li><strong>Upload errors:</strong> Ensure files are PDF/JPG under 5MB</li>
+            <li><strong>Login problems:</strong> Use password reset or contact IT support</li>
+            <li><strong>Verification delays:</strong> Check your email for status updates</li>
+            <li><strong>Data mismatches:</strong> Contact registrar's office with proof</li>
+          </ul>
+          <p>For urgent matters, visit the ICT help desk in person at the Administration Building.</p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Additional Direction Frame -->
+    <div class="direction-frame" style="margin-top: 60px;">
+      <div class="step-indicator">2</div>
+      <img src="img/veri2.jfif" alt="Verification System Interface Guide" class="direction-image">
+      <div class="direction-caption">
+        <h3>System Interface Guide</h3>
+        <p>Key features and navigation points in the verification portal</p>
+      </div>
+    </div>
+    
+    <div class="help-container" style="margin-top: 40px;">
+      <!-- For Students Card -->
+      <div class="help-card">
+        <div class="card-header">
+          <h3>For Students</h3>
+          <div class="card-icon">
+            <i class="fas fa-user-graduate"></i>
+          </div>
+        </div>
+        <div class="card-content">
+          <p>As an OBU student, you can:</p>
+          <ul>
+            <li>Request verification of current enrollment</li>
+            <li>Generate official transcripts</li>
+            <li>Verify course completion certificates</li>
+            <li>Track verification history</li>
+          </ul>
+          <p><strong>Note:</strong> Some documents may require approval from your department before verification.</p>
+        </div>
+      </div>
+      
+      <!-- For Employers Card -->
+      <div class="help-card">
+        <div class="card-header">
+          <h3>For Employers</h3>
+          <div class="card-icon">
+            <i class="fas fa-briefcase"></i>
+          </div>
+        </div>
+        <div class="card-content">
+          <p>Employers and institutions can:</p>
+          <ul>
+            <li>Verify documents using the unique verification code</li>
+            <li>Request batch verification for multiple candidates</li>
+            <li>Access detailed verification reports</li>
+            <li>Get API integration for HR systems</li>
+          </ul>
+          <p>Register your organization to access advanced features.</p>
+        </div>
+      </div>
+      
+      <!-- Contact Support Card -->
+      <div class="help-card">
+        <div class="card-header">
+          <h3>Contact Support</h3>
+          <div class="card-icon">
+            <i class="fas fa-headset"></i>
+          </div>
+        </div>
+        <div class="card-content">
+          <p><strong>Verification Help Desk:</strong></p>
+          <ul>
+            <li><i class="fas fa-phone"></i> +251 XXX XXX XXX (9AM-5PM)</li>
+            <li><i class="fas fa-envelope"></i> verify-support@obu.edu.et</li>
+            <li><i class="fas fa-map-marker-alt"></i> Room 12, Administration Building</li>
+          </ul>
+          <p><strong>Technical Support:</strong></p>
+          <ul>
+            <li><i class="fas fa-phone"></i> +251 XXX XXX XXX</li>
+            <li><i class="fas fa-envelope"></i> it-support@obu.edu.et</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <!-- (Your existing footer remains the same) -->
+  </footer>
+
+</body>
+</html>
